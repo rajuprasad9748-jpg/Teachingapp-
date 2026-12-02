@@ -1,0 +1,1385 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Complete Chapter Mastery AI</title>
+<style>
+:root{--bg:#f4f7fb;--card:#fff;--ink:#172033;--muted:#64748b;--line:#dce4ef;--blue:#2457d6;--green:#087f5b;--red:#b42318}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{background:linear-gradient(120deg,#142d67,#2864db);color:white;padding:22px 16px}header h1{margin:0 0 5px;font-size:23px}header p{margin:0;opacity:.9}
+main{max-width:1050px;margin:18px auto;padding:0 12px 40px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px;box-shadow:0 3px 14px #19345b0a;overflow:hidden}
+h2{font-size:18px;margin:0 0 12px}h3{font-size:16px;margin:12px 0 6px}label{display:block;font-weight:650;margin:9px 0 4px}
+input,select,textarea,button{font:inherit}input,select,textarea{width:100%;padding:10px 11px;border:1px solid #cbd5e1;border-radius:9px;background:white;color:var(--ink)}textarea{min-height:110px;resize:vertical}
+button{border:0;border-radius:9px;background:var(--blue);color:white;padding:10px 14px;font-weight:700;cursor:pointer;margin:5px 5px 5px 0}button.secondary{background:#e8eefb;color:#193b8e}button.green{background:var(--green)}button:disabled{opacity:.5;cursor:not-allowed}
+.small{font-size:13px;color:var(--muted)}.warning{background:#fff7e6;border:1px solid #f2d28b;color:#754c00;padding:11px;border-radius:9px;font-size:13px}
+.status{padding:10px;border-radius:9px;background:#eef2f7;margin-top:10px;white-space:pre-wrap}.status.ok{background:#e8f7ef;color:#075c3e}.status.bad{background:#fff0ef;color:#9c241b}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.step{padding:10px;border:1px solid var(--line);border-radius:9px;background:#fbfdff;text-align:left;color:var(--ink);font-weight:600}.step.active{border:2px solid var(--blue);background:#eef3ff}
+.output{white-space:normal;background:#fbfcff;border:1px solid var(--line);border-radius:10px;padding:14px;min-height:90px;overflow-wrap:anywhere;word-break:break-word;overflow-x:auto;max-width:100%;line-height:1.7}.output p{margin:0 0 8px}.output p:last-child{margin-bottom:0}.output ul,.output ol{margin:6px 0 8px 20px;padding:0}.output li{margin-bottom:4px}.output hr{border:0;border-top:1px solid var(--line);margin:10px 0}mjx-container{display:inline-block;max-width:100% !important;overflow-x:auto;overflow-y:hidden;vertical-align:middle}mjx-container[jax="CHTML"][display="true"]{display:block !important;max-width:100% !important;overflow-x:auto}.bar{height:9px;background:#e4eaf3;border-radius:20px;overflow:hidden}.bar>div{height:100%;background:#0b9b6b;width:0%}
+.hidden{display:none}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>*{flex:1}.pill{display:inline-block;padding:3px 8px;border-radius:20px;background:#eaf0ff;color:#2448a5;font-size:12px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:15px}
+@media(max-width:720px){.grid{grid-template-columns:1fr}.steps{grid-template-columns:repeat(2,1fr)}header h1{font-size:20px}}
+
+/* --- Single Dynamic Teaching Board Styles --- */
+.board-wrap{margin-top:14px;background:#0f172a;color:#f8fafc;border-radius:14px;padding:16px;border:1px solid #1e293b}
+.board-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+.board-title{font-weight:700;font-size:16px;color:#93c5fd;margin:0}
+.board-sub{font-size:12px;color:#cbd5e1;margin:0 0 12px}
+
+.single-stage{background:#172554;border:2px solid #3b82f6;border-radius:12px;padding:16px;transition:all .25s ease;box-shadow:0 6px 20px rgba(0,0,0,.28)}
+.single-stage.mode-reason{background:#064e3b;border-color:#10b981}
+.single-stage.mode-recall{background:#451a03;border-color:#f59e0b}
+
+.stage-meta{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,.15);font-size:12px}
+.stage-step-label{font-weight:700;color:#bfdbfe;font-size:13px}
+.single-stage.mode-reason .stage-step-label{color:#a7f3d0}
+.single-stage.mode-recall .stage-step-label{color:#fde68a}
+
+.stage-phase-pill{display:inline-block;padding:3px 10px;border-radius:20px;font-weight:700;font-size:11px;letter-spacing:.3px}
+.phase-step{background:#2563eb;color:#fff}
+.phase-reason{background:#059669;color:#fff}
+.phase-recall{background:#d97706;color:#fff}
+
+.b-tag{display:inline-block;padding:2px 8px;border-radius:12px;font-size:11px;font-weight:700}
+.b-tag.formula{background:#0284c733;color:#7dd3fc;border:1px solid #0284c7}
+.b-tag.example{background:#7c3aed33;color:#ddd6fe;border:1px solid #7c3aed}
+.b-tag.caution{background:#d9770633;color:#fde68a;border:1px solid #d97706}
+.b-tag.concept{background:#05966933;color:#a7f3d0;border:1px solid #059669}
+
+.stage-main-content{font-size:17px;line-height:1.75;color:#ffffff;min-height:48px;padding:4px 0}
+.stage-reason-box{margin-top:12px;padding:12px 14px;border-radius:10px;background:rgba(15,23,42,.65);border-left:4px solid #34d399;color:#ecfdf5;font-size:15px;line-height:1.7}
+.single-stage.mode-recall .stage-reason-box{border-left-color:#fbbf24;color:#fef3c7}
+.stage-reason-title{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:#6ee7b7;margin-bottom:4px}
+.single-stage.mode-recall .stage-reason-title{color:#fcd34d}
+
+.stage-progress-track{height:6px;background:#1e293b;border-radius:10px;overflow:hidden;margin-top:12px}
+.stage-progress-fill{height:100%;background:#38bdf8;width:0%;transition:width .25s ease}
+.stage-fs-btn{margin:0;padding:4px 10px;font-size:11px;font-weight:700;border-radius:7px;background:rgba(15,23,42,.55);color:#ffffff;border:1px solid rgba(255,255,255,.35);cursor:pointer;line-height:1.2}
+.stage-fs-btn:hover{background:rgba(15,23,42,.85)}
+.single-stage.is-fullscreen{position:fixed;inset:0;z-index:9999;width:100vw;height:100vh;max-width:100vw;max-height:100vh;margin:0;border-radius:0;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;overscroll-behavior:contain;display:block;padding:20px 16px 60px}
+.single-stage.is-fullscreen .stage-main-content{font-size:20px;line-height:1.8}
+.single-stage.is-fullscreen .stage-reason-box{font-size:16px;line-height:1.75}
+.stage-pin-box{margin-bottom:10px;padding:10px 12px;border-radius:9px;background:rgba(15,23,42,.55);border-left:4px solid #60a5fa;color:#f8fafc;font-size:15px;line-height:1.65}
+.stage-pin-box.formula-pin{border-left-color:#fbbf24;background:rgba(69,26,3,.45);color:#fef3c7}
+.stage-pin-title{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:#93c5fd;margin-bottom:3px}
+.stage-pin-box.formula-pin .stage-pin-title{color:#fcd34d}
+.stage-fs-btn.active{background:#2563eb;border-color:#93c5fd}
+.stage-sentence-box{margin-top:12px;padding:12px 14px;border-radius:10px;background:rgba(15,23,42,.72);border:1px solid #38bdf8;color:#f8fafc}
+.stage-sentence-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid rgba(255,255,255,.15)}
+.stage-sentence-title{font-size:12px;font-weight:700;color:#7dd3fc;text-transform:uppercase;letter-spacing:.4px}
+.stage-sentence-controls{display:flex;gap:6px;align-items:center}
+.stage-sentence-btn{margin:0;padding:4px 10px;font-size:11px;font-weight:700;border-radius:6px;border:1px solid rgba(255,255,255,.3);cursor:pointer;line-height:1.2;color:#fff}
+.stage-sentence-btn.start{background:#059669;border-color:#34d399}
+.stage-sentence-btn.stop{background:#dc2626;border-color:#f87171}
+.stage-sentence-btn:disabled{opacity:.5;cursor:not-allowed}
+.stage-sentence-content{font-size:16px;line-height:1.75;color:#ffffff;min-height:36px}
+
+
+
+.board-nav-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px;padding-top:10px;border-top:1px solid #1e293b}
+.board-controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.board-controls button,.board-nav-bar button{margin:0;padding:8px 12px;font-size:13px}
+.board-controls button.amber{background:#d97706;color:#fff}
+.board-controls select,.board-nav-bar select{width:auto;max-width:100%;padding:7px 10px;background:#1e293b;color:#f8fafc;border-color:#334155;font-size:13px}
+.board-ai-box{margin-top:10px;background:#1e293b;border:1px solid #475569;border-radius:9px;padding:11px;color:#f8fafc;line-height:1.7}
+.board-ai-head{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#fbbf24;margin-bottom:6px;font-weight:700}
+.board-status{font-size:12px;color:#93c5fd;margin-top:8px}
+
+/* --- Uploaded Page Questions & Distinct Color-Coded Solved Answers --- */
+.uploaded-qa-wrap{margin-bottom:16px;padding:12px;border:1px solid #cbd5e1;border-radius:12px;background:#f8fafc}
+.uploaded-qa-heading{margin:0 0 10px;font-size:15px;font-weight:700;color:#0f172a}
+.qa-pair-card{border-radius:10px;padding:12px 14px;margin-bottom:10px;border-left:5px solid #2563eb;background:#eff6ff}
+.qa-pair-card:last-child{margin-bottom:0}
+.qa-pair-card.qa-pal-0{background:#eff6ff;border-left-color:#2563eb}
+.qa-pair-card.qa-pal-1{background:#ecfdf5;border-left-color:#059669}
+.qa-pair-card.qa-pal-2{background:#fffbeb;border-left-color:#d97706}
+.qa-pair-card.qa-pal-3{background:#fdf2f8;border-left-color:#db2777}
+.qa-pair-card.qa-pal-4{background:#f5f3ff;border-left-color:#7c3aed}
+.qa-pair-card.qa-pal-5{background:#ecfeff;border-left-color:#0891b2}
+.qa-q-line{font-weight:700;color:#0f172a;margin-bottom:6px;line-height:1.6}
+.qa-a-line{color:#1e293b;line-height:1.7;padding-top:6px;border-top:1px dashed rgba(15,23,42,.15)}
+.step-lesson-divider{margin:14px 0 10px;padding-top:12px;border-top:2px solid #cbd5e1;font-weight:700;color:#142d67;font-size:15px}
+/* --- Bordered Sections & Steps After Question/Answer Solve Box --- */
+.lesson-steps-container{margin-top:14px}
+.bordered-step-box{border:2px solid #93c5fd;border-radius:12px;padding:12px 14px;margin-bottom:14px;background:#ffffff}
+.bordered-step-box.bsec-0{border-color:#2563eb;background:#f8fbff}
+.bordered-step-box.bsec-1{border-color:#059669;background:#f4fbf8}
+.bordered-step-box.bsec-2{border-color:#d97706;background:#fffcf4}
+.bordered-step-box.bsec-3{border-color:#7c3aed;background:#faf7ff}
+.bordered-step-box.bsec-4{border-color:#db2777;background:#fff6fa}
+.bordered-step-box.bsec-5{border-color:#0891b2;background:#f3fcfd}
+.bordered-step-start{font-weight:700;font-size:13px;color:#142d67;padding:5px 10px;border-radius:7px;background:#e8eefb;border-bottom:1px solid #cbd5e1;margin-bottom:8px}
+.bordered-step-body{padding:4px 2px}
+.bordered-step-end{font-weight:700;font-size:12px;color:#334155;padding:5px 10px;border-radius:7px;background:#f1f5f9;border-top:1px solid #cbd5e1;margin-top:10px}
+.qa-pair-card,.bordered-step-box{position:relative}
+.open-board-corner-btn{position:static;float:right;margin:0 0 8px 10px;padding:5px 11px;font-size:12px;font-weight:700;border-radius:8px;background:#1e3a8a;color:#ffffff;border:1px solid #93c5fd;cursor:pointer;line-height:1.25}
+.open-board-corner-btn:hover{background:#2563eb}
+
+/* --- Video Style Teaching Board Scoped Styles --- */
+#vsBoardScope { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+#vsBoardScope { background: #070b12; color: #f8fafc; min-height: 100vh; display: flex; flex-direction: column; overflow-x: hidden; user-select: text; -webkit-user-select: text; }
+#vsBoardScope, #vsBoardScope * { user-select: text; -webkit-user-select: text; -webkit-touch-callout: default; }
+#vsBoardScope button, #vsBoardScope input { user-select: none; -webkit-user-select: none; }
+#vsBoardScope mjx-container, #vsBoardScope mjx-container * { user-select: text !important; -webkit-user-select: text !important; -webkit-touch-callout: default !important; pointer-events: auto; }
+    /* Top Bar */
+#vsBoardScope .top-bar { background: #111827; padding: 10px 14px; border-bottom: 1px solid #1f2937; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+#vsBoardScope .brand { font-weight: 700; font-size: 14px; color: #38bdf8; }
+#vsBoardScope .top-right { display: flex; align-items: center; gap: 8px; }
+#vsBoardScope .voice-status { font-size: 11px; color: #94a3b8; }
+#vsBoardScope .pill-btn { background: #16a34a; color: #fff; border: none; padding: 6px 12px; border-radius: 99px; font-size: 12px; font-weight: 600; cursor: pointer; }
+#vsBoardScope .pill-btn.off { background: #475569; }
+#vsBoardScope .test-btn { background: #0284c7; color: #fff; border: none; padding: 6px 10px; border-radius: 99px; font-size: 11px; font-weight: 600; cursor: pointer; }
+    /* Digital Board */
+#vsBoardScope .board-wrapper { flex: 1; position: relative; margin: 10px; background: radial-gradient(circle at top left, #131c2e, #090d16); border: 2px solid #263244; border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 12px; overflow: hidden; box-shadow: inset 0 0 40px rgba(0,0,0,0.65); }
+    /* Question Box */
+#vsBoardScope .question-box { background: #162032; border: 1.5px solid #38bdf8; border-radius: 10px; padding: 12px 14px; font-size: 15px; line-height: 1.55; color: #f1f5f9; }
+#vsBoardScope .q-term { display: inline-block; padding: 2px 6px; border-radius: 5px; transition: 0.3s; }
+#vsBoardScope .q-term.highlight { background: rgba(56, 189, 248, 0.25); color: #38bdf8; font-weight: 700; }
+    /* Board Steps Area */
+#vsBoardScope .board-area { flex: 1; position: relative; display: flex; flex-direction: column; gap: 10px; padding: 6px 4px; min-height: 250px; }
+#vsBoardScope .step-row { opacity: 0.45; transition: all 0.25s ease; padding: 10px 12px; border-radius: 8px; border-left: 3px solid transparent; font-size: 15px; line-height: 1.55; color: #cbd5e1; position: relative; }
+#vsBoardScope .step-row.done { opacity: 0.88; }
+#vsBoardScope .step-row.active { opacity: 1; color: #fde047; background: rgba(253, 224, 71, 0.09); border-left-color: #fde047; font-weight: 600; }
+.student-note-hint { margin-top: 6px; padding: 8px 10px; border-radius: 7px; background: rgba(15, 23, 42, 0.72); border-left: 3px solid #38bdf8; color: #e2e8f0; font-size: 13px; font-weight: 400; line-height: 1.5; }
+    /* Natural Pointing Hand SVG */
+#vsBoardScope .pointer-hand { position: absolute; width: 40px; height: 40px; pointer-events: none; transition: all 0.45s cubic-bezier(0.22, 1, 0.36, 1); z-index: 20; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.8)); opacity: 0; }
+#vsBoardScope .pointer-hand.show { opacity: 1; animation: handTap 0.9s ease-in-out infinite alternate; }
+    @keyframes handTap { from { transform: translate(0, 0) rotate(-12deg); } to { transform: translate(-5px, -5px) rotate(-18deg); } }
+    /* Presenter Box */
+    .presenter-box { display: flex; align-items: center; gap: 12px; background: #162032; border: 1px solid #334155; border-radius: 12px; padding: 10px 12px; margin-top: auto; }
+#vsBoardScope .avatar-circle { width: 56px; height: 56px; border-radius: 50%; background: #0f172a; border: 2px solid #38bdf8; display: flex; align-items: center; justify-content: center; flex-shrink: 0; overflow: hidden; }
+#vsBoardScope .avatar-circle.speaking { box-shadow: 0 0 14px rgba(56, 189, 248, 0.75); }
+#vsBoardScope .speaking .mouth { animation: talk 0.2s infinite alternate; transform-origin: center; }
+    @keyframes talk { from { transform: scaleY(0.35); } to { transform: scaleY(1.35); } }
+    .presenter-speech { font-size: 13px; color: #e2e8f0; line-height: 1.5; }
+#vsBoardScope .presenter-name { font-size: 11px; color: #38bdf8; font-weight: 700; margin-bottom: 2px; }
+    /* Controls */
+#vsBoardScope .controls { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; padding: 10px 12px; background: #111827; border-top: 1px solid #1f2937; }
+#vsBoardScope button.ctrl-btn { padding: 11px 6px; border: none; border-radius: 8px; font-weight: 600; font-size: 13px; cursor: pointer; }
+#vsBoardScope .btn-prev { background: #334155; color: #f8fafc; }
+#vsBoardScope .btn-play { background: #16a34a; color: #fff; }
+#vsBoardScope .btn-replay { background: #0284c7; color: #fff; }
+#vsBoardScope .btn-next { background: #38bdf8; color: #0f172a; }
+#vsBoardScope button:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.step-row-main{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.step-row-text{flex:1;min-width:0}
+.step-help-toggle-btn{flex-shrink:0;margin:0;padding:4px 9px;font-size:11px;font-weight:700;border-radius:7px;background:#1d4ed8;color:#ffffff;border:1px solid #93c5fd;cursor:pointer;line-height:1.25}
+.step-help-toggle-btn:hover{background:#2563eb}
+.step-inline-help-panel{margin-top:8px;padding:10px 12px;border-radius:9px;background:#0f172a;border:1px solid #38bdf8;color:#f8fafc;font-size:13px;font-weight:400;line-height:1.6}
+.step-help-block{margin-bottom:8px;padding-bottom:6px;border-bottom:1px dashed rgba(148,163,184,.25)}
+.step-help-block:last-child{margin-bottom:0;padding-bottom:0;border-bottom:0}
+.step-help-label{font-weight:700;color:#7dd3fc;font-size:12px;margin-bottom:2px}
+.step-quick-chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 8px}
+.step-quick-chip{margin:0;padding:4px 8px;font-size:11px;font-weight:600;border-radius:14px;background:#1e293b;color:#fde68a;border:1px solid #d97706;cursor:pointer;line-height:1.2}
+.step-quick-chip:hover{background:#334155}
+.step-doubt-row{display:flex;gap:6px;align-items:center}
+.step-doubt-input{flex:1;padding:6px 9px;font-size:12px;border-radius:7px;border:1px solid #475569;background:#1e293b;color:#f8fafc}
+.step-doubt-send-btn{margin:0;padding:6px 10px;font-size:12px;font-weight:700;border-radius:7px;background:#059669;color:#fff;cursor:pointer;line-height:1.2}
+.step-doubt-reply{margin-top:8px;padding:8px 10px;border-radius:7px;background:#1e293b;border-left:3px solid #34d399;color:#ecfdf5;font-size:12.5px;line-height:1.6}
+
+</style>
+</head>
+<body>
+<header><h1>Complete Chapter Mastery AI</h1><p>Chapter upload • 15-step teaching • Doubt solving • Practice • Test • Progress tracking</p></header>
+<main>
+<div class="card">
+<h2>1. Chapter Upload</h2>
+<div class="grid">
+<div><label>Board</label><input id="board" placeholder="West Bengal Board"></div>
+<div><label>Class</label><input id="className" placeholder="Class 10"></div>
+<div><label>Subject</label><input id="subject" placeholder="Mathematics"></div>
+<div><label>Chapter name</label><input id="chapter" placeholder="Pythagoras Theorem"></div>
+</div>
+<label>PDF / Text / Image upload</label><input type="file" id="file" accept=".pdf,.txt,.md,.png,.jpg,.jpeg,.webp">
+<p class="small">PDF text extract hoga. Scanned PDF/photo ke liye OCR try hoga; clear image aur internet zaroori hai. Upload ki hui file is prototype mein server par permanently save nahi hoti.</p>
+<label>Chapter text (upload ke baad yahan text dikhega; zarurat ho to edit karein)</label>
+<textarea id="chapterText" placeholder="Yahan chapter ka text paste karein..."></textarea>
+<div class="row"><button id="readFile" class="secondary">File read / OCR</button><button id="saveChapter" class="green">Chapter details save</button></div>
+<div id="fileStatus" class="status">Abhi koi chapter load nahi hua.</div>
+</div>
+
+<div class="card">
+<h2>2. AI Connection Status</h2>
+<p class="small">API keys is page mein nahi rakhi jaati. Secure backend ke server-side environment variables mein keys configure hoti hain.</p>
+<div class="row"><button id="testConnection">Test AI connection</button><span class="pill" id="routerBadge">Router: checking…</span></div>
+<div id="connectionStatus" class="status">Backend connection check karne ke liye button dabayein.</div>
+<div class="warning">Security: Public HTML/browser mein API key kabhi paste ya hard-code na karein. Is app ka secure version backend ke through AI call karta hai. API usage par provider charges lag sakte hain.</div>
+</div>
+
+<div class="card">
+<h2>3. AI Teaching Engine — 15 Steps</h2>
+<p class="small">Pehle chapter text load karein. Phir kisi step par click karke AI lesson banwayein.</p>
+<div class="bar"><div id="progressBar"></div></div><p class="small" id="progressText">Mastery progress: 0/15 steps completed</p>
+<div class="steps" id="steps"></div>
+<div class="row"><button id="teachStep">Selected step teach karein</button><button id="simplify" class="secondary">Aur aasaan bhasha mein samjhao</button></div>
+<div id="lesson" class="output">AI lesson yahan dikhega.</div>
+
+<!-- VIDEO STYLE TEACHING BOARD (REPLACED SINGLE DYNAMIC BOARD) -->
+<div id="teachingBoard" class="board-wrap hidden" style="padding:0;background:transparent;border:0;">
+  <div id="vsBoardScope" style="width:100%;border-radius:14px;overflow:hidden;border:1px solid #263244;">
+    <div class="top-bar">
+    <span class="brand">Live Board • Full Solution</span>
+    <div class="top-right">
+      <span class="voice-status" id="voice-status">Audio Ready</span>
+      <button class="test-btn" onclick="testAudioNow()">🔔 Test Sound</button>
+      <button id="voice-btn" class="pill-btn" onclick="toggleVoice()">🔊 Sound: ON</button>
+    </div>
+  </div>
+
+  <div class="board-wrapper">
+    <!-- Question Box -->
+    <div class="question-box">
+      <strong>Q:</strong> If &nbsp;
+      <span class="q-term" id="qt-1">(cos θ − sin θ) / (cos θ + sin θ)</span> =
+      <span class="q-term" id="qt-2">(1 − √3) / (1 + √3)</span>, &nbsp;find <strong>θ</strong> &nbsp;(0° &lt; θ &lt; 90°).
+    </div>
+
+    <!-- Complete Step-by-Step Solution Area -->
+    <div class="board-area" id="board-area">
+      <div class="step-row" id="step-0">
+        1) Given: [(cos θ − sin θ) + (cos θ + sin θ)] / [(cos θ + sin θ) − (cos θ − sin θ)]
+      </div>
+      <div class="step-row" id="step-1">
+        2) RHS Componendo-Dividendo: [(1 − √3) + (1 + √3)] / [(1 + √3) − (1 − √3)]
+      </div>
+      <div class="step-row" id="step-2">
+        3) Simplify: (2 cos θ) / (2 sin θ) = 2 / (2√3)  ⇒  cos θ / sin θ = 1 / √3
+      </div>
+      <div class="step-row" id="step-3">
+        4) cot θ = 1 / √3  ⇒  cot θ = cot 60°  (since cot 60° = 1 / √3)
+      </div>
+      <div class="step-row" id="step-4">
+        5) Comparing angles (0° &lt; θ &lt; 90°):  <strong>θ = 60°</strong> (Answer ✓)
+      </div>
+
+      <!-- Natural Pointing Hand SVG -->
+      <div class="pointer-hand" id="pointer">
+        <svg viewBox="0 0 64 64" width="40" height="40">
+          <path d="M24 8 C24 4 30 4 30 8 L30 28 L35 26 C38 25 41 27 41 30 L41 31 L45 29 C48 28 51 30 51 33 L51 35 L54 34 C57 33 59 35 59 38 L59 48 C59 55 53 60 45 60 L30 60 C23 60 18 55 18 48 L18 32 L14 36 C11 38 8 36 9 33 L24 18 Z" fill="#fed7aa" stroke="#9a3412" stroke-width="2.5" stroke-linejoin="round"/>
+        </svg>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="controls">
+    <button class="ctrl-btn btn-prev" id="prev-btn" onclick="changeStep(-1)">← Prev</button>
+    <button class="ctrl-btn btn-play" id="play-btn" onclick="toggleAuto()">▶ Play</button>
+    <button class="ctrl-btn btn-replay" onclick="replay()">🔊 Replay</button>
+    <button class="ctrl-btn btn-next" id="next-btn" onclick="changeStep(1)">Next →</button>
+  </div>
+  </div>
+</div>
+</div>
+
+<div class="grid">
+<div class="card">
+<h2>4. Doubt Clearing Tutor</h2>
+<label>Apna doubt likhein</label><textarea id="doubt" placeholder="Mujhe is topic mein doubt hai..."></textarea>
+<button id="askDoubt">Doubt ka jawab</button><div id="doubtAnswer" class="output">Jawab yahan aayega.</div>
+</div>
+<div class="card">
+<h2>5. Practice & Question Generator</h2>
+<label>Question type</label><select id="questionType"><option>Mixed easy to advanced</option><option>MCQ</option><option>Short answer</option><option>Long answer</option><option>Numerical problems</option><option>Board exam style</option></select>
+<label>Kitne questions?</label><select id="questionCount"><option>5</option><option>10</option><option>15</option><option>20</option></select>
+<button id="generateQuestions">Practice questions banayein</button><div id="practiceOutput" class="output">Questions yahan aayenge.</div>
+</div>
+</div>
+
+<div class="card">
+<h2>6. Chapter Test & Answer Checking</h2>
+<label>Test type</label><select id="testType"><option>Chapter test (mixed)</option><option>MCQ test</option><option>Numerical test</option><option>Board exam test</option></select>
+<button id="generateTest">Test paper banayein</button>
+<div id="testPaper" class="output">Test paper yahan aayega.</div>
+<label>Student ke answers paste karein</label><textarea id="studentAnswers" placeholder="Q1: ...\nQ2: ..."></textarea>
+<button id="gradeAnswers">Answers check karein</button><div id="gradeOutput" class="output">Marks, corrections aur feedback yahan aayega.</div>
+</div>
+
+<div class="card">
+<h2>7. Teacher Quality Checker</h2>
+<p class="small">AI se lesson ki completeness, formula accuracy, unclear explanation aur possible mistakes review karwayein. AI review bhi final human teacher check ka replacement nahi hai.</p>
+<button id="qualityCheck" class="secondary">Current lesson quality check</button>
+<div id="qualityOutput" class="output">Quality report yahan aayegi.</div>
+</div>
+
+<div class="card">
+<h2>8. Student Progress & Notes</h2>
+<p id="completedList" class="small">Completed steps: none</p>
+<div class="row"><button id="exportNotes" class="secondary">Notes download</button><button id="resetProgress" class="secondary">Progress reset</button></div>
+<p class="small">Progress isi device/browser ke local storage mein save hota hai. Student accounts aur cloud sync abhi included nahi hain.</p>
+</div>
+<footer>Complete Chapter Mastery AI • Starter project • AI answers ko teacher se verify karna zaroori hai.</footer>
+</main>
+<script>
+window.MathJax={
+  tex:{
+    inlineMath:[['\\(','\\)'],['$','$']],
+    displayMath:[['\\[','\\]'],['$$','$$']],
+    processEscapes:true
+  },
+  options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}
+};
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+<script>
+const API_PATH='/api';
+const stepNames=[
+'Chapter Introduction','Basic Knowledge','Topic-wise Division','Concept Explanation','Easy to Advanced Explanation',
+'Examples','Visual Learning','Formula, Rules & Definitions','Question Types','Question Solving Method',
+'Common Mistakes','Practice Questions','Chapter Test','Doubt Clearing','Final Mastery Test'
+];
+let selectedStep=0, completed=new Set(JSON.parse(localStorage.getItem('ccm_completed')||'[]')), currentLesson='';
+const $=id=>document.getElementById(id);
+function chapterContext(){return `Board: ${$('board').value||'Not specified'}\nClass: ${$('className').value||'Not specified'}\nSubject: ${$('subject').value||'Not specified'}\nChapter: ${$('chapter').value||'Not specified'}\n\nChapter content:\n${$('chapterText').value.trim()}`;}
+function detectStreamFromSubject(){
+  const s=(($('subject')&&$('subject').value)||'').toLowerCase();
+  const c=(($('chapter')&&$('chapter').value)||'').toLowerCase();
+  const combined=s+' '+c;
+  if(/account|commerce|econom|business|finance|bst|tax|audit|costing|marketing|ledger|journal|balance sheet|elasticity|npv|ratio/.test(combined))return 'commerce';
+  if(/history|geograph|politic|civics|sociolog|psycholog|philosoph|hindi|english|bengali|sanskrit|urdu|literature|arts|humanities|constitution|treaty|empire|climate/.test(combined))return 'arts';
+  return 'science';
+}
+
+function getStreamProfile(){
+  const stream=detectStreamFromSubject();
+  const subj=(($('subject')&&$('subject').value)||'Subject').trim()||'Subject';
+  if(stream==='commerce'){
+    return {
+      key:'commerce',
+      label:`Commerce (${subj})`,
+      logicFlow:'Sawal/Topic ki maang -> Step/Point + Rule/Concept Reason -> Related Cheezein (Accounting/Economic rule reason, assumption, format/formula link) -> Common Mistake/Recap',
+      relatedLabel:'Related Cheezein (Rule Reason, Assumption & Format/Formula Link)',
+      promptRule:`Stream: Commerce (${subj}). Har step/entry/calculation ko saaf flow (Sawal/Topic ki maang -> Step/Point + Reason -> Related Cheezein -> Common Mistake/Recap) mein samjhayein. "Related Cheezein" mein accounting ya economic rule ka reason (jaise Debit-Credit, Nominal/Real/Personal rule, Matching concept, ya Elasticity/NPV logic), zaroori assumption, aur related format/formula link zaroor likhein.`,
+      mistakeRule:'Common Mistake & Recap: Entry side (Debit/Credit), sign/assumption bhoolna ya formula/format galat lagane ki common galti aur final recap zaroor dein.'
+    };
+  }
+  if(stream==='arts'){
+    return {
+      key:'arts',
+      label:`Arts / Humanities (${subj})`,
+      logicFlow:'Sawal/Topic ki maang -> Step/Point + Context/Kaaran -> Related Cheezein (Waqt/Sthan/Situation, Cause -> Consequence, Linked Event/Concept/Example) -> Common Mistake/Recap',
+      relatedLabel:'Related Cheezein (Context, Cause -> Consequence & Linked Event/Concept/Example)',
+      promptRule:`Stream: Arts / Humanities (${subj}). Har point ko saaf flow (Sawal/Topic ki maang -> Step/Point + Reason -> Related Cheezein -> Common Mistake/Recap) mein samjhayein. "Related Cheezein" mein context (waqt/sthan/situation), cause -> consequence (kaaran -> parinam), aur linked historical event, constitutional/theory point, argument ya example zaroor likhein.`,
+      mistakeRule:'Common Mistake & Recap: Timeline/context mix-up, cause aur consequence ko ulta samajhne ya adhure argument ki common galti aur final recap zaroor dein.'
+    };
+  }
+  return {
+    key:'science',
+    label:`Science (${subj})`,
+    logicFlow:'Sawal/Topic ki maang -> Step/Point + Formula/Law Reason -> Related Cheezein (Formula/Law reason, Unit/Sign check, Purana concept link) -> Common Mistake/Recap',
+    relatedLabel:'Related Cheezein (Formula/Law Reason, Unit/Sign Check & Purana Concept Link)',
+    promptRule:`Stream: Science (${subj}). Har step/calculation ko saaf flow (Sawal/Topic ki maang -> Step/Point + Reason -> Related Cheezein -> Common Mistake/Recap) mein samjhayein. "Related Cheezein" mein formula/law/derivation ka reason, unit/sign check, aur purana concept link zaroor likhein.`,
+    mistakeRule:'Common Mistake & Recap: Unit conversion, +/- sign, formula condition ya derivation step chhootne ki common galti aur final recap zaroor dein.'
+  };
+}
+
+function getStreamGuidance(){
+  const prof=getStreamProfile();
+  return `${prof.promptRule} ${prof.mistakeRule}`;
+}
+function renderSteps(){ $('steps').innerHTML=''; stepNames.slice(0,15).forEach((name,i)=>{let b=document.createElement('button');b.className='step'+(i===selectedStep?' active':'');b.textContent=(completed.has(i+1)?'✓ ':'')+'Step '+(i+1)+': '+name;b.onclick=()=>{selectedStep=i;renderSteps()};$('steps').appendChild(b)});$('progressBar').style.width=(completed.size/15*100)+'%';$('progressText').textContent=`Mastery progress: ${completed.size}/15 steps completed`; $('completedList').textContent='Completed steps: '+([...completed].sort((a,b)=>a-b).map(n=>stepNames[n-1]).join(', ')||'none');}
+
+function repairMathSyntax(str){
+  let s=String(str||'');
+  s=s.replace(/<br\s*\/?>/gi,'\n');
+  s=s.replace(/&lt;br\s*\/?&gt;/gi,'\n');
+  s=s.replace(/\^\^\s*([a-zA-Z0-9°\\]+)/g,'^{$1}');
+  s=s.replace(/\^\{([^}\n]+)$/g,'^{$1}');
+  s=s.replace(/\^\s*$/g,'');
+  return s;
+}
+
+function cleanTableAndPipes(raw){
+  let s=repairMathSyntax(raw);
+  s=s.replace(/^\s*\|?[\s:]*-+[\s:]*(\|[\s:]*-+[\s:]*)+\|?\s*$/gm,'');
+  s=s.replace(/^\s*\|(.+)\|\s*$/gm,(full,inner)=>{
+    const parts=inner.split('|').map(p=>p.trim()).filter(Boolean);
+    if(!parts.length)return '';
+    if(parts.length===2 && /^step$/i.test(parts[0]))return '<strong>Step</strong> — <strong>'+parts[1]+'</strong>';
+    return parts.join(' — ');
+  });
+  s=s.replace(/^\s*\|\s*/gm,'').replace(/\s*\|\s*$/gm,'');
+  return s;
+}
+
+function formatMathAndMarkdown(raw){
+  if(!raw)return '';
+  const mathBlocks=[];
+  const stash=(m)=>{mathBlocks.push(repairMathSyntax(m));return `@@MATH_${mathBlocks.length-1}@@`;};
+  let txt=cleanTableAndPipes(raw)
+    .replace(/\\frac\s*([0-9a-zA-Z])\s*([0-9a-zA-Z])/g,'\\frac{$1}{$2}')
+    .replace(/\\frac\{([^}]+)\}\s*([0-9a-zA-Z])/g,'\\frac{$1}{$2}')
+    .replace(/\\frac\s*([0-9a-zA-Z])\{([^}]+)\}/g,'\\frac{$1}{$2}')
+    .replace(/\\\[[\s\S]*?\\\]/g,stash)
+    .replace(/\$\$[\s\S]*?\$\$/g,stash)
+    .replace(/\\\([\s\S]*?\\\)/g,stash)
+    .replace(/(?<!\\)\$([^$\n]+?)(?<!\\)\$/g,stash);
+  txt=repairMathSyntax(txt);
+  txt=txt.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  const lines=txt.split(/\r?\n/);
+  let html='',inUl=false,inOl=false;
+  const closeLists=()=>{if(inUl){html+='</ul>';inUl=false;}if(inOl){html+='</ol>';inOl=false;}};
+  const inlineFmt=(s)=>s
+    .replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>')
+    .replace(/(?<!\*)\*(?!\*)(.+?)(?<!\*)\*(?!\*)/g,'<em>$1</em>');
+  for(const line of lines){
+    const t=line.trim();
+    if(!t){closeLists();continue;}
+    if(/^---+$/.test(t)){closeLists();html+='<hr>';continue;}
+    const hMatch=t.match(/^(#{1,4})\s+(.*)$/);
+    if(hMatch){closeLists();const lvl=Math.min(4,hMatch[1].length+1);html+=`<h${lvl}>${inlineFmt(hMatch[2])}</h${lvl}>`;continue;}
+    const ulMatch=t.match(/^[-*•]\s+(.*)$/);
+    if(ulMatch){if(inOl){html+='</ol>';inOl=false;}if(!inUl){html+='<ul>';inUl=true;}html+=`<li>${inlineFmt(ulMatch[1])}</li>`;continue;}
+    const olMatch=t.match(/^\d+[.)]\s+(.*)$/);
+    if(olMatch){if(inUl){html+='</ul>';inUl=false;}if(!inOl){html+='<ol>';inOl=true;}html+=`<li>${inlineFmt(olMatch[1])}</li>`;continue;}
+    closeLists();
+    html+=`<p>${inlineFmt(t)}</p>`;
+  }
+  closeLists();
+  html=html.replace(/@@MATH_(\d+)@@/g,(_,i)=>mathBlocks[Number(i)]||'');
+  return html;
+}
+function typesetElement(el){
+  if(el && window.MathJax && MathJax.typesetPromise){
+    MathJax.typesetClear && MathJax.typesetClear([el]);
+    MathJax.typesetPromise([el]).catch(()=>{});
+  }
+}
+function renderOutput(el,text,isError=false){
+  if(isError){el.style.whiteSpace='pre-wrap';el.textContent=text;return;}
+  el.style.whiteSpace='normal';
+  el.innerHTML=formatMathAndMarkdown(text);
+  typesetElement(el);
+}
+async function callAI(task,prompt,outputId){let out=$(outputId);out.style.whiteSpace='pre-wrap';out.textContent='AI soch raha hai…';try{let r=await fetch(API_PATH+'/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({task,prompt,context:chapterContext()})});let data=await r.json();if(!r.ok)throw new Error(data.error||'Request failed');const ans=data.answer||'Empty response';renderOutput(out,ans,false);return data.answer||'';}catch(e){renderOutput(out,'Error: '+e.message+'\n\nCheck karein: backend running hai, server par API key/model configured hai aur internet available hai.',true);return ''}}
+async function testConnection(){let el=$('connectionStatus');el.textContent='Connection test ho raha hai…';try{let r=await fetch(API_PATH+'/health');let d=await r.json();if(!r.ok)throw new Error(d.error||'Backend unavailable');el.className='status ok';el.textContent='Backend connected. Router: '+(d.router||'ready')+'. Configured providers: '+(d.providers||[]).join(', ');$('routerBadge').textContent='Router: '+(d.router||'ready');}catch(e){el.className='status bad';el.textContent='Connection nahi hua: '+e.message+'\nBackend ko start/deploy karein. Sirf HTML file kholne se secure AI backend start nahi hota.'}}
+$('testConnection').onclick=testConnection;
+$('saveChapter').onclick=()=>{$('fileStatus').textContent='Chapter details current session mein ready hain. Text length: '+$('chapterText').value.length+' characters.'};
+async function runFileRead(){
+  let f=$('file').files[0];
+  if(!f){$('fileStatus').className='status bad';$('fileStatus').textContent='Pehle file select karein.';return;}
+  $('fileStatus').className='status';
+  $('fileStatus').textContent='File read ho rahi hai…';
+  try{
+    let text='';
+    if(f.type==='text/plain'||/\.(txt|md)$/i.test(f.name)){
+      text=await f.text();
+    }else if(f.type==='application/pdf'||/\.pdf$/i.test(f.name)){
+      if(!window.pdfjsLib)throw new Error('PDF reader load nahi hua. Internet check karein.');
+      pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+      const buf=await f.arrayBuffer();
+      let pdf;
+      try{
+        pdf=await pdfjsLib.getDocument({data:buf}).promise;
+      }catch(workerErr){
+        pdf=await pdfjsLib.getDocument({data:buf,disableWorker:true}).promise;
+      }
+      for(let p=1;p<=pdf.numPages;p++){
+        $('fileStatus').textContent=`PDF page ${p}/${pdf.numPages} read ho raha hai…`;
+        let page=await pdf.getPage(p),c=await page.getTextContent();
+        text+=c.items.map(x=>x.str).join(' ')+'\n';
+      }
+      if(!text.trim())throw new Error('PDF mein selectable text nahi mila. Scanned PDF ko image pages mein convert karke OCR karein.');
+    }else if(f.type.startsWith('image/')||/\.(png|jpe?g|webp)$/i.test(f.name)){
+      if(!window.Tesseract)throw new Error('OCR library load nahi hui. Internet check karein.');
+      let res=await Tesseract.recognize(f,'eng',{
+        logger:m=>{
+          if(m.status==='recognizing text'&&typeof m.progress==='number'){
+            $('fileStatus').textContent=`Image OCR chal raha hai: ${Math.round(m.progress*100)}%`;
+          }else if(m.status){
+            $('fileStatus').textContent=`OCR status: ${m.status}`;
+          }
+        }
+      });
+      text=(res&&res.data&&res.data.text)||'';
+      if(!text.trim())throw new Error('Image mein koi clear text nahi mila. Saaf photo ya zyada clear image try karein.');
+    }else{
+      throw new Error('Is file format ko support nahi karte. PDF, TXT, MD ya image use karein.');
+    }
+    $('chapterText').value=text.trim();
+    $('fileStatus').className='status ok';
+    $('fileStatus').textContent='File read complete. Extracted text: '+$('chapterText').value.length+' characters.';
+  }catch(e){
+    $('fileStatus').className='status bad';
+    $('fileStatus').textContent='File read error: '+e.message;
+  }
+}
+$('readFile').onclick=runFileRead;
+$('file').onchange=()=>{if($('file').files[0])runFileRead();};
+
+function extractUploadedQuestions(rawText){
+  const normalized=String(rawText||'')
+    .replace(/\r\n/g,'\n')
+    .replace(/([.?!;:])\s+((?:q(?:uestion)?|prashn|sawal)\s*#?\s*\d{1,3}[).:\-])/gi,'$1\n$2')
+    .replace(/([.?!;:])\s+(\d{1,3}[).:\-]\s+(?=[a-zA-Z\\(∠√]))/g,'$1\n$2');
+  const lines=normalized.split(/\n/).map(l=>l.trim()).filter(Boolean);
+  const questions=[];
+  let current='';
+  const qStartRe=/^(?:(?:q(?:uestion)?|prashn|sawal)\s*#?\s*\d{1,3}[).:\-]|\d{1,3}[).:\-]\s+)/i;
+  for(const line of lines){
+    if(qStartRe.test(line)){
+      if(current.trim())questions.push(current.trim());
+      current=line;
+    }else if(current){
+      current+=' '+line;
+    }else if(/^\([a-z0-9]+\)|^[a-z]\)[\s.]|\?\s*$/i.test(line)){
+      current=line;
+    }
+  }
+  if(current.trim())questions.push(current.trim());
+  if(!questions.length && String(rawText||'').trim()){
+    questions.push(String(rawText||'').trim());
+  }
+  return questions;
+}
+
+function openBoxInTeachingBoard(rawText, boxLabel, targetBoxEl){
+  const clean=String(rawText||'').trim();
+  if(!clean)return;
+  const boardEl=$('teachingBoard');
+  if(!boardEl)return;
+  if(targetBoxEl && targetBoxEl.parentNode){
+    targetBoxEl.insertAdjacentElement('afterend', boardEl);
+  }
+  boardEl.classList.remove('hidden');
+  boardEl.style.display = 'block';
+  populateTeachingBoard(clean);
+  boardEl.scrollIntoView({behavior:'smooth',block:'nearest'});
+  if($('boardStatus')){
+    $('boardStatus').textContent=`Sirf is box (${boxLabel || 'Box'}) ki details Single Interactive Teaching Board mein khuli hain.`;
+  }
+}
+
+function attachOpenBoardCornerButtons(containerEl){
+  if(!containerEl)return;
+  const boxes=containerEl.querySelectorAll('.qa-pair-card, .bordered-step-box');
+  boxes.forEach((box, idx)=>{
+    if(box.querySelector('.open-board-corner-btn'))return;
+    const btn=document.createElement('button');
+    btn.type='button';
+    btn.className='open-board-corner-btn';
+    btn.textContent='open board';
+    const labelText=box.classList.contains('qa-pair-card')
+      ? `Question ${idx+1} Box`
+      : (box.querySelector('.bordered-step-start')?.textContent?.trim() || `Section ${idx+1} Box`);
+    btn.onclick=(ev)=>{
+      ev.stopPropagation();
+      const rawContent=box.dataset.boardSource || box.innerText.replace(/open board/i,'').trim();
+      openBoxInTeachingBoard(rawContent, labelText, box);
+    };
+    box.insertBefore(btn, box.firstChild);
+  });
+}
+
+function escapeAttrVal(s){
+  return String(s||'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function buildColoredUploadedQAHtml(qaItems){
+  if(!qaItems || !qaItems.length)return '';
+  const cards=qaItems.map((item,i)=>{
+    const palClass='qa-pal-'+(i%6);
+    const qHtml=formatMathAndMarkdown(item.question);
+    const headlineRaw=item.formulaHeadline || item.helpUsed || '';
+    const headlineHtml=headlineRaw ? formatMathAndMarkdown(headlineRaw) : '';
+    const aHtml=formatMathAndMarkdown(item.answer);
+    const headlineBlockHtml=headlineRaw
+      ? `<div class="qa-a-line"><strong>${headlineHtml}</strong></div>`
+      : '';
+    const solvedSectionHtml=`<div class="qa-a-line"><strong>SOLVED ANSWER</strong><div>${aHtml}</div></div>`;
+    const rawBoxText=headlineRaw
+      ? `Q${i+1}: ${item.question}\n${headlineRaw}\nSOLVED ANSWER\n${item.answer}`
+      : `Q${i+1}: ${item.question}\nSOLVED ANSWER\n${item.answer}`;
+    return `<div class="qa-pair-card ${palClass}" data-board-source="${escapeAttrVal(rawBoxText)}"><div class="qa-q-line">Q${i+1}: ${qHtml}</div>${headlineBlockHtml}${solvedSectionHtml}</div>`;
+  }).join('');
+  return `<div class="uploaded-qa-wrap"><div class="uploaded-qa-heading">Uploaded Page Questions & Solved Answers (${qaItems.length})</div>${cards}</div>`;
+}
+
+function parseFormulaHeadlineFromBlock(blk, ansText){
+  const src=String(blk||'')+'\n'+String(ansText||'');
+  const m=src.match(/(?:\*\*)?(?:formula\s*\/\s*format\s*headline|formula\s*headline|headline|format\s*used|formula\s*used)(?:\*\*)?\s*[:\-–]?\s*([^\n]+)/i);
+  if(m && m[1] && m[1].trim()){
+    return m[1].replace(/^\*\*|\*\*$/g,'').trim();
+  }
+  return '';
+}
+
+function parseAnswerFromBlock(blk, fallbackRaw){
+  let clean=String(blk||'').trim();
+  if(!clean && fallbackRaw){
+    clean=String(fallbackRaw).trim();
+  }
+  if(!clean)return 'Answer is question ke liye available nahi hai.';
+  const ansMarker=clean.match(/(?:\*\*)?(?:solved\s*answer|answer|solution|uttar)(?:\*\*)?\s*[:\-–]?\s*([\s\S]*?)(?=\n###\s*Q_ITEM|$)/i);
+  if(ansMarker && ansMarker[1] && ansMarker[1].trim()){
+    return ansMarker[1].trim();
+  }
+  const withoutQ=clean.replace(/^(?:\*\*)?(?:question|q(?:uestion)?\s*\d*|prashn|sawal)(?:\*\*)?\s*[:\-–]?\s*[^\n]+\n?/i,'').trim();
+  return withoutQ || clean;
+}
+
+async function solveSingleQuestionBatch(batchQuestions, startIndex){
+  const promptText=`Neeche diye gaye sabhi questions ko solve karo. Har ek question ke liye:
+1) Question ke neeche jis formula, rule, ya format (chahe jo bhi stream/format rahe) ki help li gayi hai uski sirf headline likho (**Formula Headline:** <headline>).
+2) Jahan se question ka answer solve hona shuru hoga uske theek upar **SOLVED ANSWER** heading do aur uske neeche step-by-step solved answer likho.
+3) ${getStreamGuidance()} Har step ke saath uska clear Reason (kyun aur kaise) zaroor likhein.
+Koi question skip mat karo.
+Har question ke liye ye format rakhein:
+### Q_ITEM 1
+**Question:** <exact question>
+**Formula Headline:** <formula / format headline>
+**SOLVED ANSWER**
+<step-by-step solved answer>
+
+Questions:
+${batchQuestions.map((q,i)=>`${startIndex+i+1}. ${q}`).join('\n')}`;
+  try{
+    const r=await fetch(API_PATH+'/chat',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({task:'teaching',prompt:promptText,context:chapterContext()})
+    });
+    const data=await r.json();
+    if(!r.ok)throw new Error(data.error||'Request failed');
+    const raw=String(data.answer||'').trim();
+    const blocks=raw.split(/###\s*Q_ITEM\s*\d+/i).map(b=>b.trim()).filter(Boolean);
+    return batchQuestions.map((origQ,idx)=>{
+      const blk=blocks[idx]||'';
+      const qMatch=blk.match(/\*\*Question:\*\*\s*([^\n]+)/i);
+      const ansText=parseAnswerFromBlock(blk, blocks.length===0 && batchQuestions.length===1 ? raw : '');
+      const headlineText=parseFormulaHeadlineFromBlock(blk, ansText);
+      return {
+        question:(qMatch && qMatch[1].trim()) || origQ,
+        formulaHeadline:headlineText,
+        answer:ansText
+      };
+    });
+  }catch(e){
+    return batchQuestions.map(q=>({question:q,formulaHeadline:'',answer:'Error: '+e.message}));
+  }
+}
+
+async function solveUploadedPageQuestions(questions){
+  if(!questions || !questions.length)return [];
+  const batchSize=4;
+  const allResults=[];
+  for(let i=0; i<questions.length; i+=batchSize){
+    const chunk=questions.slice(i, i+batchSize);
+    const chunkResults=await solveSingleQuestionBatch(chunk, i);
+    allResults.push(...chunkResults);
+  }
+  return allResults;
+}
+
+function splitLessonIntoBorderedSections(stepText, startStepNum, startStepName){
+  const lines=String(stepText||'').split(/\r?\n/);
+  const blocks=[];
+  let currentTitle=`Chapter Introduction — Step ${startStepNum}: ${startStepName}`;
+  let currentLines=[];
+  const sectionRe=/^(?:#{1,4}\s+|(?:step|section|bhag|khand)\s*#?\s*\d+[:.\-–\s]|\*\*(?:chapter introduction|learning objective|prerequisite knowledge|concept explanation|easy to advanced explanation|examples|visual learning|formula[^*]*|question types|question solving method|common mistakes|practice questions|chapter test|doubt clearing|final mastery test|recap|check your understanding)[^*]*\*\*)/i;
+
+  for(const rawLine of lines){
+    const t=rawLine.trim();
+    if(!t)continue;
+    if(sectionRe.test(t) && currentLines.length>0){
+      blocks.push({title:currentTitle, body:currentLines.join('\n')});
+      currentTitle=t.replace(/^#{1,4}\s+/,'').replace(/\*\*/g,'').trim();
+      currentLines=[];
+    }else{
+      if(currentLines.length===0 && blocks.length===0 && sectionRe.test(t)){
+        currentTitle=t.replace(/^#{1,4}\s+/,'').replace(/\*\*/g,'').trim();
+      }else{
+        currentLines.push(rawLine);
+      }
+    }
+  }
+  if(currentLines.length>0 || blocks.length===0){
+    blocks.push({title:currentTitle, body:currentLines.join('\n')});
+  }
+  return blocks;
+}
+
+function buildBorderedLessonSectionsHtml(stepText, startStepNum, startStepName){
+  const blocks=splitLessonIntoBorderedSections(stepText, startStepNum, startStepName);
+  const cards=blocks.map((blk, i)=>{
+    const palClass='bsec-'+(i%6);
+    const bodyHtml=formatMathAndMarkdown(blk.body);
+    const rawSecText=`${blk.title}\n${blk.body}`;
+    return `<div class="bordered-step-box ${palClass}" data-board-source="${escapeAttrVal(rawSecText)}"><div class="bordered-step-start">▼ SHURU (${i+1}/${blocks.length}): ${formatMathAndMarkdown(blk.title)}</div><div class="bordered-step-body">${bodyHtml}</div><div class="bordered-step-end">▲ KHATAM (${i+1}/${blocks.length}): ${formatMathAndMarkdown(blk.title)}</div></div>`;
+  }).join('');
+  return `<div class="lesson-steps-container">${cards}</div>`;
+}
+
+async function teachSelectedStep(){
+  if(!$('chapterText').value.trim()){
+    $('lesson').textContent='Pehle chapter text upload/paste karein.';
+    return;
+  }
+  let idx=Math.max(0,Math.min(14,Number(selectedStep)||0));
+  let name=stepNames[idx];
+  const uploadedQs=extractUploadedQuestions($('chapterText').value);
+  let out=$('lesson');
+  out.style.whiteSpace='pre-wrap';
+  out.textContent='Uploaded page ke questions solve kiye ja rahe hain aur selected step taiyar ho raha hai…';
+
+  const [solvedUploaded, stepAns]=await Promise.all([
+    solveUploadedPageQuestions(uploadedQs),
+    callAI(
+      'teaching',
+      `Start from Chapter Introduction and teach Step ${idx+1}: ${name}. Follow this structure: Chapter Introduction, learning objective, prerequisite knowledge, detailed explanation in simple Hindi, important terms, worked examples where relevant, common misconception, recap, and 3 check-your-understanding questions. Clearly separate each step and section with clear headings so each part has a clear start and end.
+CRITICAL TEACHING BOARD RULES:
+1. ${getStreamGuidance()} Har ek step, concept, formula, rule ya solved step ke saath uska clear **Reason:** (kyun aur kaise ye step/niyam lagta hai) zaroor likhein. Sirf step likh kar chhodna nahi hai.
+2. Agar kisi step ko samjhane ke liye pehle ke kisi step ya formula ka hawala dena zaroori ho, to us line mein "(Step X dekhein)" ya "(Step X ke anusaar)" zaroor likhein taaki teaching board us purane step ko screen par recall karke dikha sake.
+3. Har ek separate answer, solved example, ya check-your-understanding question ke answer ke theek upar uska poora Question zaroor likhein: "**Question:** ..." aur uske neeche "**Answer:** ...".
+Stay faithful to supplied chapter. If chapter information is missing, clearly say so; do not invent textbook content.`,
+      'lesson'
+    )
+  ]);
+
+  const boardEl=$('teachingBoard');
+  if(boardEl){
+    stopBoardSpeech();
+    boardEl.classList.add('hidden');
+    out.insertAdjacentElement('afterend', boardEl);
+  }
+
+  if(stepAns){
+    currentLesson=stepAns;
+    completed.add(idx+1);
+    localStorage.setItem('ccm_completed',JSON.stringify([...completed]));
+    renderSteps();
+    const coloredHtml=buildColoredUploadedQAHtml(solvedUploaded);
+    const stepHtml=buildBorderedLessonSectionsHtml(stepAns, idx+1, name);
+    out.style.whiteSpace='normal';
+    out.innerHTML=coloredHtml+stepHtml;
+    attachOpenBoardCornerButtons(out);
+    typesetElement(out);
+  }else if(solvedUploaded && solvedUploaded.length){
+    out.style.whiteSpace='normal';
+    out.innerHTML=buildColoredUploadedQAHtml(solvedUploaded);
+    attachOpenBoardCornerButtons(out);
+    typesetElement(out);
+  }
+}
+$('teachStep').onclick=teachSelectedStep;
+$('simplify').onclick=async()=>{if(!currentLesson){$('lesson').textContent='Pehle ek lesson generate karein.';return}const simp=await callAI('teaching',`Is pichhle lesson ko aur aasaan Hindi mein samjhao. ${getStreamGuidance()} Har step ke baad uska clear Reason: likho aur jahan purane step ki zaroorat pade wahan (Step X dekhein) likho. Chhote sentences, daily-life analogy aur ek simple example use karo. Galat ya unsupported facts add mat karo.\n\nLesson:\n${currentLesson}`,'lesson');if(simp){currentLesson=simp;const out=$('lesson');out.style.whiteSpace='normal';out.innerHTML=buildBorderedLessonSectionsHtml(simp, selectedStep+1, stepNames[selectedStep]||'Lesson');attachOpenBoardCornerButtons(out);typesetElement(out);}};
+$('askDoubt').onclick=()=>{let q=$('doubt').value.trim();if(!q){$('doubtAnswer').textContent='Apna doubt likhein.';return}callAI('doubt',`Student ka doubt: ${q}\nStep-by-step answer do. Pehle direct answer, phir simple explanation, phir example. Agar chapter content mein answer nahi hai to clearly batao.`,'doubtAnswer')};
+$('generateQuestions').onclick=()=>callAI('questions',`Create ${$('questionCount').value} ${$('questionType').value} practice questions from the chapter. Arrange easy, medium, advanced. Include a separate answer key with short solutions at the end. Avoid duplicate questions. Make sure questions are mathematically/scientifically correct.`,'practiceOutput');
+$('generateTest').onclick=()=>callAI('assessment',`Create a balanced ${$('testType').value}. Include instructions, marks per question, total marks, mix of difficulty, and a separate answer key after a clear divider. Ensure every question is answerable from the supplied chapter.`,'testPaper');
+$('gradeAnswers').onclick=()=>callAI('assessment',`Evaluate the student's answers against the chapter and correct solutions. Student answers:\n${$('studentAnswers').value}\nGive question-wise marks, correct answer, what was right/wrong, total marks, percentage, and specific improvement advice. Be fair; if a question or marking scheme is ambiguous, mention it.`,'gradeOutput');
+$('qualityCheck').onclick=()=>{if(!currentLesson){$('qualityOutput').textContent='Pehle lesson generate karein.';return}callAI('quality',`Review this lesson for: factual correctness against chapter, missing concepts, formula/unit errors, unclear language, age/class suitability, unsupported claims, and whether it meets the requested teaching step. Give PASS/NEEDS REVISION and specific corrections.\n\nLesson:\n${currentLesson}`,'qualityOutput')};
+$('exportNotes').onclick=()=>{let data=`${chapterContext()}\n\nCOMPLETED STEPS\n${[...completed].sort((a,b)=>a-b).map(n=>n+'. '+stepNames[n-1]).join('\n')}\n\nLATEST LESSON\n${currentLesson}`;let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'text/plain'}));a.download='chapter-mastery-notes.txt';a.click();URL.revokeObjectURL(a.href)};
+$('resetProgress').onclick=()=>{if(confirm('Kya progress reset karna hai?')){completed.clear();localStorage.removeItem('ccm_completed');renderSteps()}};
+
+// =========================================================================
+// VIDEO STYLE TEACHING BOARD INTEGRATION
+// =========================================================================
+let boardStepsData=[], activeStepIdx=0, isBoardSpeaking=false, boardPauseTimer=null, boardAiSimpleText='';
+function stopBoardSpeech(){
+  isBoardSpeaking=false;
+  if(boardPauseTimer){clearTimeout(boardPauseTimer);boardPauseTimer=null;}
+  if('speechSynthesis' in window){window.speechSynthesis.cancel();}
+}
+function populateTeachingBoard(rawAnswer){
+  const bEl=$('teachingBoard');
+  if(!rawAnswer || !String(rawAnswer).trim()){
+    if(bEl)bEl.classList.add('hidden');
+    return;
+  }
+  if(bEl){
+    bEl.classList.remove('hidden');
+    bEl.style.display='block';
+  }
+  if(typeof window.vsInitBoard==='function'){
+    window.vsInitBoard(rawAnswer);
+  }
+}
+
+    const steps = [
+      {
+        targetId: "step-0",
+        qHighlight: ["qt-1"],
+        text: "Left hand side par componendo aur dividendo lagane se numerator mein \\((\\cos\\theta - \\sin\\theta) + (\\cos\\theta + \\sin\\theta)\\) aur denominator mein \\((\\cos\\theta + \\sin\\theta) - (\\cos\\theta - \\sin\\theta)\\) aata hai.",
+        studentNote: "Samajhne ka rule: Jab \\(\\frac{A}{B} = \\frac{C}{D}\\) ho, toh \\(\\frac{A+B}{A-B} = \\frac{C+D}{C-D}\\) likhne se terms easily cancel hote hain.",
+        voice: "Step 1. Left side par componendo aur dividendo lagane par upar dono terms add aur neeche subtract hote hain."
+      },
+      {
+        targetId: "step-1",
+        qHighlight: ["qt-2"],
+        text: "Same rule right hand side par lagane se upar \\((1 - \\sqrt{3}) + (1 + \\sqrt{3})\\) aur neeche \\((1 + \\sqrt{3}) - (1 - \\sqrt{3})\\) banta hai.",
+        studentNote: "Dhyan dein: RHS mein \\(+\\sqrt{3}\\) aur \\(-\\sqrt{3}\\) upar kat jaate hain, aur neeche minus sign badalne se terms add hote hain.",
+        voice: "Step 2. Right side par bhi componendo dividendo lagane par upar 1 minus root 3 plus 1 plus root 3 aata hai."
+      },
+      {
+        targetId: "step-2",
+        qHighlight: [],
+        text: "Bracket kholne par left side \\(\\frac{2\\cos\\theta}{2\\sin\\theta} = \\frac{\\cos\\theta}{\\sin\\theta}\\) aur right side \\(\\frac{2}{2\\sqrt{3}} = \\frac{1}{\\sqrt{3}}\\) banta hai.",
+        studentNote: "Aasaan logic: Upar aur neeche dono jagah \\(2\\) common hai, isliye \\(2\\) se \\(2\\) cancel ho gaya.",
+        voice: "Step 3. Simplify karne par left side cos theta upon sin theta, aur right side 1 upon root 3 bachta hai."
+      },
+      {
+        targetId: "step-3",
+        qHighlight: [],
+        text: "Kyunki \\(\\frac{\\cos\\theta}{\\sin\\theta} = \\cot\\theta\\) hota hai, isliye \\(\\cot\\theta = \\frac{1}{\\sqrt{3}} = \\cot 60^{\\circ}\\) mila.",
+        studentNote: "Formula yaad rakhein: \\(\\cot\\theta = \\frac{\\cos\\theta}{\\sin\\theta}\\) aur trigonometry table se \\(\\cot 60^{\\circ} = \\frac{1}{\\sqrt{3}}\\).",
+        voice: "Step 4. Cos theta upon sin theta cot theta hota hai, aur 1 upon root 3 cot 60 degree ke barabar hai."
+      },
+      {
+        targetId: "step-4",
+        qHighlight: [],
+        text: "\\(0^{\\circ} < \\theta < 90^{\\circ}\\) ke beech dono taraf compare karne par \\(\\theta = 60^{\\circ}\\) hamara final answer hai.",
+        studentNote: "Final check: \\(60^{\\circ}\\), \\(0^{\\circ}\\) aur \\(90^{\\circ}\\) ke beech aata hai, isliye yahi sahi answer hai.",
+        voice: "Step 5. Dono taraf compare karne par theta equals 60 degree final answer aata hai."
+      }
+    ];
+
+    let current = 0;
+    let voiceOn = true;
+    let autoTimer = null;
+    let audioCtx = null;
+
+    function getAudioContext() {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return null;
+      if (!audioCtx) audioCtx = new Ctx();
+      if (audioCtx.state === "suspended") {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+
+    function playToneSequence(notes) {
+      if (!voiceOn) return;
+      const ctx = getAudioContext();
+      if (!ctx) return;
+
+      let startTime = ctx.currentTime;
+      notes.forEach(([freq, dur]) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(freq, startTime);
+
+        gain.gain.setValueAtTime(0.001, startTime);
+        gain.gain.exponentialRampToValueAtTime(0.16, startTime + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, startTime + dur);
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(startTime);
+        osc.stop(startTime + dur);
+        startTime += dur + 0.04;
+      });
+    }
+
+    function playStepSound() {
+      playToneSequence([
+        [523.25, 0.14],
+        [659.25, 0.16]
+      ]);
+    }
+
+    let pointerFollowTimer = null;
+
+    function clearPointerFollow() {
+      if (pointerFollowTimer) {
+        clearInterval(pointerFollowTimer);
+        pointerFollowTimer = null;
+      }
+    }
+
+    function testAudioNow() {
+      const status = document.getElementById("voice-status");
+      const avatar = document.getElementById("avatar");
+      if (avatar) avatar.classList.add("speaking");
+      status.innerText = "Playing Tone...";
+      playToneSequence([
+        [440, 0.14],
+        [554.37, 0.14],
+        [659.25, 0.2]
+      ]);
+      setTimeout(() => {
+        if (avatar) avatar.classList.remove("speaking");
+        status.innerText = voiceOn ? "Sound OK" : "Muted";
+      }, 600);
+    }
+
+    function speak(text, cb) {
+      const status = document.getElementById("voice-status");
+      const avatar = document.getElementById("avatar");
+      const activeTargetId = steps[current] ? steps[current].targetId : null;
+      const totalLen = Math.max(1, String(text || "").length);
+
+      clearPointerFollow();
+      playStepSound();
+
+      if (activeTargetId) {
+        movePointerTo(activeTargetId, 0);
+      }
+
+      if (!voiceOn) {
+        status.innerText = "Muted";
+        if (cb) setTimeout(cb, 2200);
+        return;
+      }
+
+      if ('speechSynthesis' in window) {
+        try {
+          window.speechSynthesis.cancel();
+          window.speechSynthesis.resume();
+          const u = new SpeechSynthesisUtterance(text);
+          u.lang = "en-IN";
+          u.rate = 0.95;
+          u.volume = 1;
+
+          let done = false;
+          let gotBoundary = false;
+          const startedAt = Date.now();
+          const estDurationMs = Math.max(2500, totalLen * 85);
+
+          pointerFollowTimer = setInterval(() => {
+            if (done || gotBoundary || !activeTargetId) return;
+            const elapsed = Date.now() - startedAt;
+            const frac = Math.min(1, Math.max(0, elapsed / estDurationMs));
+            movePointerTo(activeTargetId, frac);
+          }, 180);
+
+          const finish = (msg) => {
+            if (done) return;
+            done = true;
+            clearTimeout(timer);
+            clearPointerFollow();
+            if (activeTargetId) movePointerTo(activeTargetId, 1);
+            if (avatar) avatar.classList.remove("speaking");
+            status.innerText = msg;
+            if (cb) cb();
+          };
+
+          const safeFallbackMs = Math.max(15000, Math.min(180000, totalLen * 140 + 8000));
+          const timer = setTimeout(() => finish("Chime Active"), safeFallbackMs);
+          u.onboundary = (ev) => {
+            if (!activeTargetId) return;
+            if (typeof ev.charIndex === "number" && ev.charIndex >= 0) {
+              gotBoundary = true;
+              const ratio = Math.min(1, Math.max(0, ev.charIndex / totalLen));
+              movePointerTo(activeTargetId, ratio);
+            }
+          };
+          u.onstart = () => {
+            if (avatar) avatar.classList.add("speaking");
+            status.innerText = "Speaking...";
+          };
+          u.onend = () => finish("Sound OK");
+          u.onerror = () => finish("Chime Active");
+
+          window.speechSynthesis.speak(u);
+          return;
+        } catch (e) {}
+      }
+
+      if (avatar) avatar.classList.add("speaking");
+      status.innerText = "Chime Active";
+      setTimeout(() => {
+        clearPointerFollow();
+        if (avatar) avatar.classList.remove("speaking");
+        if (cb) cb();
+      }, 2200);
+    }
+
+    function movePointerTo(elId, progressRatio) {
+      const target = document.getElementById(elId);
+      const area = document.getElementById("board-area");
+      const pointer = document.getElementById("pointer");
+      if (!target || !area || !pointer) return;
+
+      const tRect = target.getBoundingClientRect();
+      const aRect = area.getBoundingClientRect();
+      const ratio = Math.max(0, Math.min(1, typeof progressRatio === "number" ? progressRatio : 0.25));
+
+      const usableWidth = Math.max(24, tRect.width - 48);
+      const usableHeight = Math.max(12, tRect.height - 16);
+      const top = (tRect.top - aRect.top) + Math.min(usableHeight, usableHeight * ratio);
+      const left = (tRect.left - aRect.left) + 12 + (usableWidth * ratio);
+
+      const clampedTop = Math.max(0, Math.min(aRect.height - 42, top));
+      const clampedLeft = Math.max(0, Math.min(aRect.width - 44, left));
+
+      pointer.style.top = clampedTop + "px";
+      pointer.style.left = clampedLeft + "px";
+      pointer.classList.add("show");
+    }
+
+    const openStepHelpSet = new Set();
+    const stepHelpCache = {};
+    const stepDoubtCache = {};
+
+    function buildLocalStepBreakdown(stepObj, idx) {
+      const plain = String((stepObj && stepObj.text) || '')
+        .replace(/<[^>]+>/g, ' ')
+        .replace(/\{1,2}[()\[\]]|\$\$|\$/g, '')
+        .replace(/\s+/g, ' ')
+        .trim();
+      const parts = plain
+        .split(/(?:⇒|=>|;|\band\b|\baur\b|,)/i)
+        .map(p => p.trim())
+        .filter(Boolean);
+      const b1 = parts[0] || plain || `Step ${idx + 1} ki shuruaat`;
+      const b2 = parts[1] || 'Is step mein rule/relation apply karke expression ko simplify kiya gaya hai.';
+      const b3 = parts[2] || 'Aakhir mein updated expression/value milti hai.';
+      const ex = (stepObj && stepObj.studentNote)
+        ? stepObj.studentNote
+        : `Chhota Example: Maan lijiye aasaan value ke saath hum pehle left side ko simplify karte hain aur phir dono sides ka result match karte hain.`;
+      return {
+        simple: `Is step ka aasaan matlab hai: "${plain || 'Is step ko dhyan se samjhein'}" — yahan ek-ek karke expression ko seedha kiya ja raha hai.`,
+        why: `Ye step isliye kiya gaya taaki expression/sawal aage solve ho sake aur galti ki gunjaish kam rahe.`,
+        breakdown: `1) Pehle: ${b1}
+2) Phir: ${b2}
+3) Result: ${b3}`,
+        example: ex
+      };
+    }
+
+    function renderStepHelpPanelHtml(stepObj, idx) {
+      const localData = buildLocalStepBreakdown(stepObj, idx);
+      const aiData = stepHelpCache[idx] || {};
+      const simpleTxt = aiData.simple || localData.simple;
+      const whyTxt = aiData.why || localData.why;
+      const breakdownTxt = aiData.breakdown || localData.breakdown;
+      const exampleTxt = aiData.example || localData.example;
+      const doubtReply = stepDoubtCache[idx] || '';
+
+      const escapeAttr = (v) => String(v || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      const q1 = escapeAttr('Yeh kaise aaya?');
+      const q2 = escapeAttr('Rule / Formula kya laga?');
+      const q3 = escapeAttr('Ek aur aasaan example do');
+
+      return `
+        <div class="step-inline-help-panel" id="step-help-panel-${idx}" onclick="event.stopPropagation()">
+          <div class="step-help-block">
+            <div class="step-help-label">1. Aasaan Bhasha</div>
+            <div>${normalizeBoardMarkup(simpleTxt)}</div>
+          </div>
+          <div class="step-help-block">
+            <div class="step-help-label">2. Kyon Hua?</div>
+            <div>${normalizeBoardMarkup(whyTxt)}</div>
+          </div>
+          <div class="step-help-block">
+            <div class="step-help-label">3. Breakdown & Chhota Example</div>
+            <div>${normalizeBoardMarkup(breakdownTxt)}</div>
+            <div style="margin-top:4px;">${normalizeBoardMarkup(exampleTxt)}</div>
+          </div>
+          <div class="step-help-block">
+            <div class="step-help-label">4. Is Step Par Sawal Poochhein</div>
+            <div class="step-quick-chips">
+              <button type="button" class="step-quick-chip" onclick="askInlineStepDoubt(${idx}, '${q1}')">Yeh kaise aaya?</button>
+              <button type="button" class="step-quick-chip" onclick="askInlineStepDoubt(${idx}, '${q2}')">Rule / Formula kya laga?</button>
+              <button type="button" class="step-quick-chip" onclick="askInlineStepDoubt(${idx}, '${q3}')">Ek aur aasaan example do</button>
+            </div>
+            <div class="step-doubt-row">
+              <input type="text" class="step-doubt-input" id="step-doubt-input-${idx}" placeholder="Is step ke baare mein apna sawal likhein..." onkeydown="if(event.key==='Enter'){event.preventDefault();askInlineStepDoubt(${idx});}">
+              <button type="button" class="step-doubt-send-btn" onclick="askInlineStepDoubt(${idx})">Poochhein</button>
+            </div>
+            ${doubtReply ? `<div class="step-doubt-reply" id="step-doubt-reply-${idx}">${normalizeBoardMarkup(doubtReply)}</div>` : `<div class="step-doubt-reply hidden" id="step-doubt-reply-${idx}"></div>`}
+          </div>
+        </div>
+      `;
+    }
+
+    async function enrichStepHelpWithAI(idx) {
+      const stepObj = steps[idx];
+      if (!stepObj || stepHelpCache[idx]) return;
+      try {
+        const prompt = `Student ko Step ${idx + 1} samajhna hai.
+Step text: ${stepObj.text}
+
+In 4 chhote parts mein aasaan Hindi mein jawab do:
+AASAAN BHASHA: <1-2 simple lines>
+KYON HUA: <rule/logic reason>
+BREAKDOWN: <step ke 2-3 chhote tukde>
+CHHOTA EXAMPLE: <ek aasaan example>`;
+        const r = await fetch(API_PATH + '/chat', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ task: 'doubt', prompt, context: chapterContext() })
+        });
+        if (!r.ok) return;
+        const d = await r.json();
+        const ans = String((d && d.answer) || '').trim();
+        if (!ans) return;
+        const mSimple = ans.match(/AASAAN\s*BHASHA\s*[:\-–]?\s*([\s\S]*?)(?=\r?\n\s*KYON\s*HUA|$)/i);
+        const mWhy = ans.match(/KYON\s*HUA\s*[:\-–]?\s*([\s\S]*?)(?=\r?\n\s*BREAKDOWN|$)/i);
+        const mBreak = ans.match(/BREAKDOWN\s*[:\-–]?\s*([\s\S]*?)(?=\r?\n\s*CHHOTA\s*EXAMPLE|$)/i);
+        const mEx = ans.match(/CHHOTA\s*EXAMPLE\s*[:\-–]?\s*([\s\S]*?)$/i);
+        stepHelpCache[idx] = {
+          simple: (mSimple && mSimple[1].trim()) || ans,
+          why: (mWhy && mWhy[1].trim()) || '',
+          breakdown: (mBreak && mBreak[1].trim()) || '',
+          example: (mEx && mEx[1].trim()) || ''
+        };
+        if (openStepHelpSet.has(idx)) {
+          render();
+        }
+      } catch (e) {}
+    }
+
+    function toggleStepHelp(idx, ev) {
+      if (ev) ev.stopPropagation();
+      if (openStepHelpSet.has(idx)) {
+        openStepHelpSet.delete(idx);
+      } else {
+        openStepHelpSet.add(idx);
+        enrichStepHelpWithAI(idx);
+      }
+      render();
+    }
+    window.toggleStepHelp = toggleStepHelp;
+
+    async function askInlineStepDoubt(idx, presetQuestion) {
+      const stepObj = steps[idx];
+      if (!stepObj) return;
+      const inp = document.getElementById('step-doubt-input-' + idx);
+      const qText = String((presetQuestion !== undefined ? presetQuestion : (inp && inp.value)) || '').trim();
+      if (!qText) {
+        if (inp) inp.focus();
+        return;
+      }
+      if (inp && presetQuestion !== undefined) inp.value = qText;
+      openStepHelpSet.add(idx);
+      stepDoubtCache[idx] = 'Is step ka jawab taiyar ho raha hai…';
+      render();
+
+      try {
+        const prompt = `Student isi step par ruk kar sawal poochh raha hai:
+Step ${idx + 1}: ${stepObj.text}
+Student ka sawal: ${qText}
+
+Seedha, aasaan Hindi mein step-by-step samjhao aur ek chhota example do.`;
+        const r = await fetch(API_PATH + '/chat', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ task: 'doubt', prompt, context: chapterContext() })
+        });
+        const d = await r.json();
+        if (!r.ok) throw new Error((d && d.error) || 'Request failed');
+        stepDoubtCache[idx] = String((d && d.answer) || 'Jawab available nahi hai.').trim();
+      } catch (e) {
+        const local = buildLocalStepBreakdown(stepObj, idx);
+        stepDoubtCache[idx] = `${local.simple}
+
+${local.why}
+
+${local.example}`;
+      }
+      render();
+    }
+    window.askInlineStepDoubt = askInlineStepDoubt;
+
+    function render() {
+      document.querySelectorAll(".q-term").forEach(el => el.classList.remove("highlight"));
+      steps[current].qHighlight.forEach(id => {
+        const qt = document.getElementById(id);
+        if (qt) qt.classList.add("highlight");
+      });
+
+      steps.forEach((s, i) => {
+        const el = document.getElementById(s.targetId);
+        if (!el) return;
+        const activeInput = document.getElementById('step-doubt-input-' + i);
+        const preservedTyped = activeInput ? activeInput.value : '';
+        const hadFocus = !!(activeInput && document.activeElement === activeInput);
+
+        el.classList.remove("done", "active");
+        if (i < current) el.classList.add("done");
+        if (i === current) el.classList.add("active");
+
+        const isOpen = openStepHelpSet.has(i);
+        const btnLabel = isOpen ? "Band Karein" : "Samjhein";
+        const panelHtml = isOpen ? renderStepHelpPanelHtml(s, i) : "";
+
+        el.innerHTML = `
+          <div class="step-row-main">
+            <div class="step-row-text">${normalizeBoardMarkup(s.text)}</div>
+            <button type="button" class="step-help-toggle-btn" onclick="toggleStepHelp(${i}, event)">${btnLabel}</button>
+          </div>
+          ${panelHtml}
+        `;
+
+        if (isOpen && preservedTyped) {
+          const newInp = document.getElementById('step-doubt-input-' + i);
+          if (newInp) {
+            newInp.value = preservedTyped;
+            if (hadFocus) newInp.focus();
+          }
+        }
+      });
+
+      const speechEl = document.getElementById("speech-text");
+      if (speechEl) {
+        speechEl.innerHTML = normalizeBoardMarkup(steps[current].text);
+      }
+      document.getElementById("prev-btn").disabled = current === 0;
+      document.getElementById("next-btn").disabled = current === steps.length - 1;
+
+      typesetBoardNow();
+      setTimeout(() => movePointerTo(steps[current].targetId, 0.15), 80);
+    }
+
+    function changeStep(dir) {
+      stopAuto();
+      current = Math.max(0, Math.min(steps.length - 1, current + dir));
+      render();
+      speak(steps[current].voice);
+    }
+
+    function replay() {
+      speak(steps[current].voice);
+    }
+
+    function toggleVoice() {
+      voiceOn = !voiceOn;
+      const btn = document.getElementById("voice-btn");
+      const status = document.getElementById("voice-status");
+      btn.innerText = voiceOn ? "🔊 Sound: ON" : "🔇 Sound: OFF";
+      btn.classList.toggle("off", !voiceOn);
+      if (!voiceOn) {
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+        if (document.getElementById("avatar")) document.getElementById("avatar").classList.remove("speaking");
+        status.innerText = "Muted";
+      } else {
+        status.innerText = "Sound OK";
+        playStepSound();
+      }
+    }
+
+    function stopAuto() {
+      if (autoTimer) { clearTimeout(autoTimer); autoTimer = null; }
+      document.getElementById("play-btn").innerText = "▶ Play";
+    }
+
+    function runAuto() {
+      render();
+      speak(steps[current].voice, () => {
+        if (document.getElementById("play-btn").innerText.includes("Pause") && current < steps.length - 1) {
+          autoTimer = setTimeout(() => { current++; runAuto(); }, 700);
+        } else {
+          stopAuto();
+        }
+      });
+    }
+
+    function toggleAuto() {
+      const btn = document.getElementById("play-btn");
+      if (btn.innerText.includes("Play")) {
+        btn.innerText = "⏸ Pause";
+        if (current === steps.length - 1) current = 0;
+        runAuto();
+      } else {
+        stopAuto();
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+        if (document.getElementById("avatar")) document.getElementById("avatar").classList.remove("speaking");
+      }
+    }
+
+    function normalizeBoardMarkup(rawVal) {
+      let s = cleanTableAndPipes(rawVal || '');
+      s = s.replace(/\\{2,}(\(|\)|\[|\]|\$)/g, '\\$1');
+      s = s.replace(/\^\^\s*\\circ/g, '^\\circ');
+      s = s.replace(/\{\\circ\}/g, '^\\circ');
+      s = s.replace(/\\dfrac/g, '\\frac');
+      return typeof formatMathAndMarkdown === 'function' ? formatMathAndMarkdown(s) : s;
+    }
+
+    function typesetBoardNow() {
+      const scope = document.getElementById('vsBoardScope');
+      if (!scope) return;
+      const runTypeset = () => {
+        if (window.MathJax && MathJax.typesetPromise) {
+          MathJax.typesetClear && MathJax.typesetClear([scope]);
+          MathJax.typesetPromise([scope]).catch(() => {});
+        }
+      };
+      if (window.MathJax && MathJax.typesetPromise) {
+        runTypeset();
+      } else {
+        const mjScript = document.getElementById('MathJax-script');
+        if (mjScript) {
+          mjScript.addEventListener('load', runTypeset, { once: true });
+        }
+        setTimeout(runTypeset, 350);
+      }
+    }
+
+    function generateDefaultReason(lineTxt, idx) {
+      const prof = typeof getStreamProfile === 'function' ? getStreamProfile() : null;
+      const clean = String(lineTxt || '').trim();
+      if (/reason\s*:/i.test(clean)) {
+        return 'Is step ka logic/kaaran upar diya gaya hai—dhyan se samjhein.';
+      }
+      if (prof && prof.key === 'commerce') {
+        return `Step ${idx + 1} (${prof.label}): Pehle sawal/topic ki maang samjhein, phir rule/reason dekhein, aur saath mein related cheezein (accounting/economic rule ka reason, assumption, format/formula link) aur common mistake/recap check karein.`;
+      }
+      if (prof && prof.key === 'arts') {
+        return `Step ${idx + 1} (${prof.label}): Pehle sawal/topic ki maang samjhein, phir kaaran/context dekhein, aur saath mein related cheezein (waqt/sthan/situation, cause -> consequence, linked event/concept/example) aur common mistake/recap check karein.`;
+      }
+      return `Step ${idx + 1} (${prof ? prof.label : 'Science'}): Pehle sawal/topic ki maang samjhein, phir formula/law ka reason dekhein, aur saath mein related cheezein (formula/law reason, unit/sign check, purana concept link) aur common mistake/recap check karein.`;
+    }
+
+    function makeStudentTipForLine(lineTxt, idx) {
+      return generateDefaultReason(lineTxt, idx);
+    }
+
+    function vsInitBoard(customRawText) {
+      const sourceText = String(customRawText || (typeof currentLesson !== 'undefined' && currentLesson) || '').trim();
+      if (sourceText) {
+        const cleanedLines = cleanTableAndPipes(sourceText)
+          .split(/\r?\n/)
+          .map(l => l.replace(/^#+\s*|\*\*/g, '').trim())
+          .filter(l => l && !/^---+$/.test(l) && !/^\|?[-:\s|]+\|?$/.test(l));
+        const qLine = cleanedLines.find(l => /^(?:q(?:uestion)?\s*[:\d.\-]|if\b)/i.test(l));
+        const qBoxEl = document.querySelector('#vsBoardScope .question-box');
+        if (qBoxEl && qLine) {
+          const cleanQ = qLine.replace(/^(?:q(?:uestion)?\s*#?\d*[).:\-]?\s*)/i, '');
+          qBoxEl.innerHTML = '<strong>Q:</strong> ' + normalizeBoardMarkup(cleanQ);
+        }
+        const ansLines = cleanedLines.filter(l => l !== qLine && !/^(?:solved\s*answer|answer|solution)$/i.test(l));
+        if (ansLines.length) {
+          const picked = ansLines.slice(0, 5);
+          steps.length = 0;
+          const areaEl = document.getElementById('board-area');
+          const pointerEl = document.getElementById('pointer');
+          if (areaEl && pointerEl) {
+            Array.from(areaEl.querySelectorAll('.step-row')).forEach(n => n.remove());
+            picked.forEach((lineTxt, idx) => {
+              const row = document.createElement('div');
+              row.className = 'step-row';
+              row.id = 'step-' + idx;
+              areaEl.insertBefore(row, pointerEl);
+              const voiceClean = lineTxt.replace(/<br\s*\/?>/gi, ' ').replace(/\\{1,2}[()\[\]]|\$\$|\$/g, '').replace(/\^\^?\s*\\circ|\{\\circ\}/g, ' degree');
+              steps.push({
+                targetId: 'step-' + idx,
+                qHighlight: idx === 0 ? ['qt-1'] : [],
+                text: lineTxt,
+                studentNote: makeStudentTipForLine(lineTxt, idx),
+                voice: 'Step ' + (idx + 1) + '. ' + voiceClean
+              });
+            });
+          }
+        }
+      }
+      current = 0;
+      render();
+      typesetBoardNow();
+      setTimeout(typesetBoardNow, 150);
+    }
+    window.vsInitBoard = vsInitBoard;
+    window.addEventListener("resize", () => {
+      if (steps[current]) movePointerTo(steps[current].targetId);
+    });
+    render();
+  
+
+renderSteps();testConnection();
+</script>
+</body></html>
