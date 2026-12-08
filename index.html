@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Teaching App</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <button id="backBtn" class="icon-btn hidden" aria-label="Back">←</button>
+      <h1 id="headerTitle">Teaching App</h1>
+      <button id="settingsBtn" class="icon-btn" aria-label="API Settings">⚙️</button>
+    </header>
+
+    <!-- HOME VIEW: 2 Folders -->
+    <main id="homeView" class="view active">
+      <div class="folder-grid">
+        <button class="folder-card" id="openSaveFolder">
+          <div class="folder-icon">📁</div>
+          <div class="folder-info">
+            <h2>Save</h2>
+            <p id="savedCountText">0 chapters saved</p>
+          </div>
+        </button>
+
+        <button class="folder-card create-card" id="openCreateFolder">
+          <div class="folder-icon">➕</div>
+          <div class="folder-info">
+            <h2>Create chapter</h2>
+            <p>Photo, Camera, PDF ya Text scan karein</p>
+          </div>
+        </button>
+      </div>
+    </main>
+
+    <!-- SAVE FOLDER VIEW -->
+    <main id="saveView" class="view hidden">
+      <div id="savedList" class="saved-list"></div>
+    </main>
+
+    <!-- SAVED CHAPTER DETAIL VIEW -->
+    <main id="detailView" class="view hidden">
+      <div class="detail-card">
+        <h2 id="detailTitle">Chapter Title</h2>
+        <p id="detailDate" class="meta-text"></p>
+        <div id="detailPages" class="preview-grid"></div>
+        <div class="result-box">
+          <h3>AI Scan Result</h3>
+          <div id="detailResult" class="result-content"></div>
+        </div>
+      </div>
+    </main>
+
+    <!-- CREATE CHAPTER VIEW -->
+    <main id="createView" class="view hidden">
+      <div class="chapter-input-group">
+        <label for="chapterTitle">Chapter Name (Optional)</label>
+        <input type="text" id="chapterTitle" placeholder="e.g. Physics - Chapter 1" />
+      </div>
+
+      <!-- Uploaded Pages / PDF / Text Preview -->
+      <div class="section-header">
+        <span>Selected Items (<span id="itemCount">0</span>/10)</span>
+        <span id="pdfBadge" class="badge hidden">1 PDF Selected</span>
+      </div>
+
+      <div id="previewGrid" class="preview-grid">
+        <div class="empty-state" id="emptyState">
+          Niche <strong>+</strong> button par click karke Photo, Camera, PDF ya Text add karein.
+        </div>
+      </div>
+
+      <!-- Send Button -->
+      <div class="action-row">
+        <button id="sendBtn" class="primary-btn hidden">Send & Scan (AI Vision)</button>
+      </div>
+
+      <!-- AI Scan Result Area -->
+      <div id="scanResultSection" class="result-section hidden">
+        <div class="result-box">
+          <h3>AI Vision Scan Result</h3>
+          <div id="scanResultContent" class="result-content"></div>
+        </div>
+        <button id="saveChapterBtn" class="save-btn">Save to Folder</button>
+      </div>
+
+      <!-- Gemini-style Floating + Button -->
+      <div class="plus-container">
+        <div id="plusMenu" class="plus-menu hidden">
+          <button class="menu-item" data-type="photo">🖼️ Photo (Max 10)</button>
+          <button class="menu-item" data-type="camera">📷 Camera (Max 10)</button>
+          <button class="menu-item" data-type="pdf">📄 Pdf (Max 1)</button>
+          <button class="menu-item" data-type="text">📝 Text (Max 10)</button>
+        </div>
+        <button id="plusBtn" class="plus-btn" aria-label="Add">+</button>
+      </div>
+    </main>
+  </div>
+
+  <!-- Hidden File Inputs -->
+  <input type="file" id="photoInput" accept="image/*" multiple hidden />
+  <input type="file" id="cameraInput" accept="image/*" capture="environment" hidden />
+  <input type="file" id="pdfInput" accept="application/pdf" hidden />
+
+  <!-- Text Input Modal -->
+  <div id="textModal" class="modal hidden">
+    <div class="modal-content">
+      <h3>Add Text Page</h3>
+      <textarea id="textPageInput" rows="6" placeholder="Yahan apna text likhein ya paste karein..."></textarea>
+      <div class="modal-actions">
+        <button id="cancelTextBtn" class="secondary-btn">Cancel</button>
+        <button id="addTextBtn" class="primary-btn">Add Page</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Full Page Preview & Crop Modal -->
+  <div id="previewModal" class="modal hidden">
+    <div class="modal-content large-modal">
+      <div class="modal-header">
+        <h3 id="previewModalTitle">Page Preview</h3>
+        <button id="closePreviewBtn" class="icon-btn">✕</button>
+      </div>
+      <div id="previewModalBody" class="preview-modal-body">
+        <img id="previewModalImg" class="hidden" alt="Preview" />
+        <canvas id="cropCanvas" class="hidden"></canvas>
+        <div id="previewModalText" class="hidden text-preview-box"></div>
+      </div>
+      <div class="modal-actions">
+        <button id="startCropBtn" class="secondary-btn hidden">✂️ Crop</button>
+        <button id="applyCropBtn" class="primary-btn hidden">Apply Crop</button>
+        <button id="deleteItemBtn" class="danger-btn">🗑️ Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- API Settings Modal -->
+  <div id="settingsModal" class="modal hidden">
+    <div class="modal-content">
+      <h3>AI Vision Model Settings</h3>
+      <p class="meta-text">Gemini API Key dalein (khali chhodne par Demo Mode chalega):</p>
+      <input type="password" id="apiKeyInput" placeholder="AIzaSy..." />
+      <label for="modelSelect" style="margin-top:10px;display:block;font-size:13px;">VISION_MODEL:</label>
+      <select id="modelSelect">
+        <option value="gemini-2.5-flash">gemini-2.5-flash</option>
+        <option value="gemini-2.5-pro">gemini-2.5-pro</option>
+      </select>
+      <div class="modal-actions">
+        <button id="closeSettingsBtn" class="secondary-btn">Close</button>
+        <button id="saveSettingsBtn" class="primary-btn">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
