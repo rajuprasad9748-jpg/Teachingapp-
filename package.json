@@ -1,0 +1,12 @@
+{
+  "name": "teaching-app-multi-api",
+  "version": "1.9.0",
+  "description": "Teaching app with switchable AI Vision providers (Groq, Gemini, OpenRouter), clean text output, and direct fraction slash formatting",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.1"
+  }
+}
