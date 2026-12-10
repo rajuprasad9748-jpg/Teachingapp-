@@ -1,0 +1,10 @@
+{
+  "name": "SmartCapture",
+  "short_name": "SmartCapture",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0b1120",
+  "theme_color": "#0f172a",
+  "orientation": "portrait-primary",
+  "description": "Smart + button app with Photo, Camera, Text & Sample options, fullscreen toggle, all-side cropper, and bottom save list."
+}
