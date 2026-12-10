@@ -1,0 +1,12 @@
+{
+  "name": "teaching-app-multi-api",
+  "version": "1.20.0",
+  "description": "Teaching app showing uploaded pages and generating on-demand answers for saved pages",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.1"
+  }
+}
