@@ -1,0 +1,12 @@
+{
+  "name": "teaching-app-multi-api",
+  "version": "1.16.0",
+  "description": "Teaching app with switchable AI Vision providers (Groq, Gemini, OpenRouter, Sarvam) and Markdown/KaTeX rendering",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.1"
+  }
+}
