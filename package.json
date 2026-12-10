@@ -1,0 +1,12 @@
+{
+  "name": "teaching-app-multi-api",
+  "version": "1.19.0",
+  "description": "Teaching app showing only uploaded pages without AI scan text",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.1"
+  }
+}
