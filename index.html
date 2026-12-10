@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="manifest" href="manifest.json" />
+  <title>SmartCapture — Photo, Camera & Text Studio</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+    <!-- Top Header with Smart '+' Button -->
+    <header class="top-bar" id="topBar">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span class="brand-title">SmartCapture</span>
+      </div>
+      <button
+        type="button"
+        class="smart-plus-btn"
+        id="plusBtn"
+        aria-label="Add new item"
+        aria-expanded="false"
+      >
+        <span class="plus-icon">+</span>
+      </button>
+    </header>
+
+    <!-- Action Sheet Menu (4 options: Photo, Camera, Text + 4th Quick Scan/Template option) -->
+    <div class="menu-backdrop" id="menuBackdrop" hidden></div>
+    <nav class="action-sheet" id="actionSheet" aria-label="Create options" hidden>
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <span>Create or Upload</span>
+        <button type="button" class="close-sheet-btn" id="closeSheetBtn" aria-label="Close menu">&times;</button>
+      </div>
+      <div class="sheet-options">
+        <button type="button" class="sheet-item" data-action="photo">
+          <span class="item-badge badge-photo">1</span>
+          <span class="item-info">
+            <strong>Photo</strong>
+            <small>Select image from device gallery</small>
+          </span>
+          <span class="item-arrow">&rsaquo;</span>
+        </button>
+
+        <button type="button" class="sheet-item" data-action="camera">
+          <span class="item-badge badge-camera">2</span>
+          <span class="item-info">
+            <strong>Camera</strong>
+            <small>Capture a live photo with camera</small>
+          </span>
+          <span class="item-arrow">&rsaquo;</span>
+        </button>
+
+        <button type="button" class="sheet-item" data-action="text">
+          <span class="item-badge badge-text">3</span>
+          <span class="item-info">
+            <strong>Text</strong>
+            <small>Create a text card image to crop &amp; save</small>
+          </span>
+          <span class="item-arrow">&rsaquo;</span>
+        </button>
+
+        <button type="button" class="sheet-item" data-action="sample">
+          <span class="item-badge badge-sample">4</span>
+          <span class="item-info">
+            <strong>Sample Card</strong>
+            <small>Load a ready-to-crop sample image</small>
+          </span>
+          <span class="item-arrow">&rsaquo;</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Hidden File Input for Photo Selection -->
+    <input type="file" id="photoInput" accept="image/*" hidden />
+
+    <!-- Camera Capture Modal -->
+    <div class="modal-overlay" id="cameraModal" hidden>
+      <div class="modal-card camera-card">
+        <div class="modal-top">
+          <h3>Camera Capture</h3>
+          <button type="button" class="icon-btn" id="closeCameraBtn">&times;</button>
+        </div>
+        <div class="camera-viewport">
+          <video id="cameraVideo" autoplay playsinline></video>
+          <canvas id="cameraCanvas" hidden></canvas>
+          <p class="camera-fallback" id="cameraFallback" hidden>
+            Live camera preview is not available in this browser or permission was denied. You can choose a photo or sample image instead.
+          </p>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn-secondary" id="switchCameraBtn">Switch Camera</button>
+          <button type="button" class="btn-primary" id="capturePhotoBtn">Capture Photo</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Text-to-Image Composer Modal -->
+    <div class="modal-overlay" id="textModal" hidden>
+      <div class="modal-card">
+        <div class="modal-top">
+          <h3>Create Text Image</h3>
+          <button type="button" class="icon-btn" id="closeTextBtn">&times;</button>
+        </div>
+        <div class="text-composer-body">
+          <label for="textInputArea" class="field-label">Enter your text</label>
+          <textarea
+            id="textInputArea"
+            rows="4"
+            placeholder="Type notes, heading, or message to convert into an image..."
+          >Smart Capture Note — Crop from any side and save to bottom list!</textarea>
+
+          <div class="style-row">
+            <label class="field-label">Card Theme</label>
+            <div class="theme-pills" id="themePills">
+              <button type="button" class="theme-pill active" data-theme="indigo">Indigo</button>
+              <button type="button" class="theme-pill" data-theme="emerald">Emerald</button>
+              <button type="button" class="theme-pill" data-theme="amber">Amber</button>
+              <button type="button" class="theme-pill" data-theme="dark">Midnight</button>
+            </div>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn-secondary" id="cancelTextBtn">Cancel</button>
+          <button type="button" class="btn-primary" id="createTextImageBtn">Use Text Image</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Upload, Fullscreen & Free-Form All-Side Crop Workspace -->
+    <main class="workspace" id="workspace">
+      <section class="upload-stage" id="uploadStage">
+        <div class="stage-toolbar">
+          <span class="stage-badge" id="stageStatus">Ready — Tap + above to begin</span>
+          <div class="stage-controls">
+            <button type="button" class="btn-ghost" id="fullscreenBtn" title="Toggle Full Screen" disabled>
+              <span id="fullscreenLabel">Full Screen</span>
+            </button>
+            <button type="button" class="btn-ghost" id="resetCropBtn" title="Reset Crop Box" disabled>
+              Reset Crop
+            </button>
+          </div>
+        </div>
+
+        <!-- Empty State -->
+        <div class="empty-state" id="emptyState">
+          <div class="empty-icon">+</div>
+          <h2>No Image Loaded Yet</h2>
+          <p>Tap the smart <strong>+</strong> button at the top and choose <strong>Photo</strong>, <strong>Camera</strong>, <strong>Text</strong>, or <strong>Sample Card</strong>.</p>
+          <button type="button" class="btn-primary" id="quickStartBtn">Open + Menu</button>
+        </div>
+
+        <!-- Active Cropper Canvas Area -->
+        <div class="crop-container" id="cropContainer" hidden>
+          <div class="crop-stage" id="cropStage">
+            <img id="targetImage" alt="Uploaded content for cropping" draggable="false" />
+            <!-- Dimmed overlay outside crop box -->
+            <div class="crop-overlay" id="cropOverlay"></div>
+            <!-- Movable & All-Side Resizable Crop Box -->
+            <div class="crop-box" id="cropBox">
+              <div class="crop-grid">
+                <span></span><span></span><span></span><span></span>
+              </div>
+              <!-- 8 Resize Handles (All 4 Sides + All 4 Corners) -->
+              <div class="resize-handle handle-n" data-handle="n"></div>
+              <div class="resize-handle handle-s" data-handle="s"></div>
+              <div class="resize-handle handle-e" data-handle="e"></div>
+              <div class="resize-handle handle-w" data-handle="w"></div>
+              <div class="resize-handle handle-nw" data-handle="nw"></div>
+              <div class="resize-handle handle-ne" data-handle="ne"></div>
+              <div class="resize-handle handle-sw" data-handle="sw"></div>
+              <div class="resize-handle handle-se" data-handle="se"></div>
+            </div>
+          </div>
+          <p class="crop-hint">Drag any edge, corner, or center to crop freely from all sides.</p>
+        </div>
+
+        <!-- Bottom Save Button Bar -->
+        <div class="save-bar" id="saveBar">
+          <div class="save-meta">
+            <span class="source-pill" id="sourceTag">No source</span>
+            <span class="crop-dims" id="cropDims">Crop: —</span>
+          </div>
+          <button type="button" class="btn-save" id="saveCroppedBtn" disabled>
+            Save Cropped
+          </button>
+        </div>
+      </section>
+
+      <!-- Saved Items Section at the Very Bottom -->
+      <section class="saved-section" id="savedSection" aria-label="Saved items">
+        <div class="saved-header">
+          <div>
+            <h2>Saved Items</h2>
+            <p class="saved-subtitle">Cropped items are saved here at the bottom</p>
+          </div>
+          <span class="saved-count" id="savedCount">0 saved</span>
+        </div>
+
+        <div class="saved-list" id="savedList">
+          <div class="saved-empty" id="savedEmpty">
+            No saved items yet. Crop an image and tap <strong>Save Cropped</strong>.
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
